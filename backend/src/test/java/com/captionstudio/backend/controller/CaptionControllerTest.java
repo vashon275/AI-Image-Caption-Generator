@@ -73,6 +73,16 @@ class CaptionControllerTest {
     }
 
     @Test
+    void corsPreflightAllowsVercelDeploymentOrigin() throws Exception {
+        mockMvc.perform(options("/api/captions")
+                        .header("Origin", "https://ai-image-caption-generator-six.vercel.app")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://ai-image-caption-generator-six.vercel.app"))
+                .andExpect(header().string("Access-Control-Allow-Methods", org.hamcrest.Matchers.containsString("POST")));
+    }
+
+    @Test
     void postCaptionsMissingImagePartReturnsBadRequest() throws Exception {
         MockMultipartFile otherPart = new MockMultipartFile("file", "sample.jpg", "image/jpeg", new byte[]{1, 2});
 
