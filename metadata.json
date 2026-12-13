@@ -1,0 +1,6 @@
+{
+  "name": "Caption Studio",
+  "description": "Responsive AI image caption generator ready for Spring Boot REST API integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
